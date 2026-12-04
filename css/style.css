@@ -1062,3 +1062,1101 @@ footer p {
     cursor: pointer;
 }
 
+
+/* ================================
+   TENTANG KAMI - JAHITIN
+================================ */
+
+.about-hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.about-hero h1 span,
+.about-intro h2 span,
+.about-section-heading h2 span,
+.contact-heading h2 span,
+.about-cta h2 span {
+    color: #C5A47E;
+}
+
+.about-hero-content > p:not(.subtitle) {
+    line-height: 1.8;
+    color: #eee5dc;
+    max-width: 550px;
+}
+
+.about-hero-button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* INTRO */
+.about-intro {
+    padding: 80px 10%;
+    text-align: center;
+    background: #FAF8F4;
+}
+
+.about-intro h2,
+.about-section-heading h2,
+.contact-heading h2,
+
+.about-intro > p:last-child {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #74675D;
+    line-height: 1.9;
+}
+
+/* VALUES */
+.about-values {
+    padding: 75px 10%;
+    background: #F2EDE6;
+}
+
+.about-section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.about-card {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #eee4d9;
+    transition: 0.35s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 30px rgba(50, 35, 25, 0.10);
+}
+
+.about-icon {
+    font-size: 38px;
+    color: #A98760;
+    margin-bottom: 15px;
+}
+
+.about-card h3 {
+    color: #29231F;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    color: #74675D;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* CONTACT */
+.contact-section {
+    padding: 85px 10%;
+    background: #FAF8F4;
+}
+
+.contact-heading {
+    max-width: 650px;
+    text-align: center;
+    margin: 0 auto 40px;
+}
+
+.contact-heading > p:last-child {
+    color: #74675D;
+    line-height: 1.8;
+}
+
+.contact-card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact-card {
+    padding: 38px 30px;
+    border-radius: 14px;
+    text-align: center;
+    background: white;
+    border: 1px solid #eee4d9;
+    transition: 0.35s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(50, 35, 25, 0.12);
+}
+
+.contact-card-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #F2EDE6;
+    color: #A98760;
+    font-size: 32px;
+}
+
+.contact-card h3 {
+    color: #29231F;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: #74675D;
+    line-height: 1.7;
+    min-height: 70px;
+    font-size: 14px;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    border-radius: 5px;
+    background: #A98760;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contact-button:hover {
+    background: #29231F;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* CTA */
+.about-cta {
+    padding: 75px 10%;
+    text-align: center;
+    background: #211D19;
+    color: white;
+}
+
+.about-cta h2 {
+    color: white;
+}
+
+.about-cta > p:not(.subtitle) {
+    color: #D5C8BB;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-cta .btn-primary {
+    display: inline-block;
+    margin: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .about-hero {
+        min-height: 400px;
+        padding: 65px 7%;
+    }
+
+    .about-intro,
+    .about-values,
+    .contact-section,
+    .about-cta {
+        padding: 60px 7%;
+    }
+
+    .about-card-container,
+    .contact-card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card p {
+        min-height: auto;
+    }
+}
+
+
+/* =================================
+   JAHITIN - MODERN FORM CARD GRID
+================================= */
+
+.form-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* KOTAK FORM */
+
+.form-card {
+    position: relative;
+    background: #FFFCF8;
+    border: 1px solid #D8C5AE;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 5px 18px rgba(41, 35, 31, 0.045);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* GARIS AKSEN DI ATAS KOTAK */
+
+.form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #A98760;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: 0.3s ease;
+}
+
+.form-card:hover {
+    transform: translateY(-5px);
+    border-color: #A98760;
+    box-shadow: 0 12px 28px rgba(41, 35, 31, 0.10);
+}
+
+.form-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* JUDUL BAGIAN */
+
+.form-card .form-group-heading {
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.form-card .form-group-heading > span {
+    flex-shrink: 0;
+    background: #29231F;
+    color: #D8B68D;
+    border-radius: 7px;
+}
+
+/* JARAK INPUT */
+
+.form-card .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.form-card .form-group {
+    margin-bottom: 18px;
+}
+
+.form-card .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* KOTAK INPUT */
+
+.form-card .form-group input,
+.form-card .form-group select,
+.form-card .form-group textarea {
+    border-radius: 7px;
+    border-color: #DED5C9;
+    background: #FFFFFF;
+}
+
+.form-card .form-group input:focus,
+.form-card .form-group select:focus,
+.form-card .form-group textarea:focus {
+    border-color: #A98760;
+    box-shadow: 0 0 0 3px rgba(169, 135, 96, 0.12);
+}
+
+/* KOTAK ESTIMASI */
+
+.form-card-grid .estimate-box {
+    margin: 0;
+    border: 1px solid #A98760;
+    border-radius: 12px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(41, 35, 31, 0.12);
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 950px) {
+    .form-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 650px) {
+    .form-card-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-card {
+        padding: 23px 18px;
+    }
+
+    .form-card-grid .estimate-box {
+        padding: 25px 18px;
+    }
+}
+
+/* =====================================================
+   JAHITIN - FORM LAYANAN FULLSCREEN DESKTOP
+   Tempelkan isi file ini di BAGIAN PALING BAWAH css/style.css
+===================================================== */
+
+/* Lebarkan area layanan: aturan .custom-section > div sebelumnya
+   membatasi form menjadi 650px, jadi kita override khusus halaman ini. */
+.custom-section {
+    min-height: calc(100vh - 68px);
+    padding: 18px 3% 14px;
+    background: #F0E9DF;
+}
+
+.custom-section > .custom-heading,
+.custom-section > .custom-form-container {
+    max-width: none;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.custom-heading {
+    max-width: 850px !important;
+    margin-bottom: 14px;
+}
+
+.custom-heading .subtitle {
+    font-size: 9px;
+    margin-bottom: 6px;
+}
+
+.custom-heading h2 {
+    font-size: clamp(25px, 2.5vw, 34px);
+    margin-bottom: 6px;
+}
+
+.custom-heading > p:last-child {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+.custom-form-container {
+    max-width: none;
+    width: 100%;
+    padding: 14px;
+    background: #FAF8F4;
+    box-shadow: 0 5px 22px rgba(41, 35, 31, 0.06);
+}
+
+.form-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.form-card {
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #D8C5AE;
+    border-radius: 9px;
+    background: #FFFCF8;
+    box-shadow: 0 3px 10px rgba(41, 35, 31, 0.04);
+}
+
+.form-card::before {
+    height: 3px;
+}
+
+.form-card:hover {
+    transform: translateY(-2px);
+}
+
+.form-card .form-group-heading {
+    gap: 9px;
+    margin-bottom: 12px;
+    min-height: 34px;
+}
+
+.form-card .form-group-heading > span {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    font-size: 11px;
+}
+
+.form-card .form-group-heading h3 {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.form-card .form-group-heading p {
+    font-size: 10px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.form-card .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+}
+
+.form-card .form-group {
+    min-width: 0;
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+.form-card .form-group label {
+    font-size: 10px;
+}
+
+.form-card .form-group input,
+.form-card .form-group select,
+.form-card .form-group textarea {
+    min-width: 0;
+    padding: 8px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.form-card .form-group textarea {
+    line-height: 1.35;
+}
+
+/* Deskripsi model memenuhi lebar kartu Detail Pakaian. */
+.form-card:nth-child(2) > .form-group.full-width {
+    margin-top: 2px;
+}
+
+.form-card:nth-child(2) > .form-group.full-width textarea {
+    min-height: 54px;
+    height: 54px;
+    resize: none;
+}
+
+/* Catatan ukuran lebih pendek agar seluruh kartu tetap ringkas. */
+.form-card:nth-child(3) .form-group textarea {
+    min-height: 48px;
+    height: 48px;
+    resize: none;
+}
+
+.form-card:nth-child(4) .form-group {
+    margin-bottom: 0;
+}
+
+.form-card:nth-child(4) input[type="file"] {
+    padding: 7px;
+    font-size: 10px;
+}
+
+.form-card .image-preview {
+    min-height: 48px;
+    max-height: 75px;
+    margin-top: 6px;
+    padding: 7px;
+    font-size: 10px;
+}
+
+.form-card .image-preview img {
+    max-height: 60px;
+}
+
+/* Estimasi menjadi kartu keenam, bukan kotak besar di dalam kartu. */
+.form-card-grid .estimate-card {
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #A98760;
+    border-radius: 9px;
+    background: #29231F;
+    color: #fff;
+    display: flex;
+    align-items: stretch;
+}
+
+.form-card-grid .estimate-card .estimate-box {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.estimate-card .estimate-heading {
+    margin-bottom: 12px;
+}
+
+.estimate-card .estimate-heading .subtitle {
+    font-size: 8px;
+    margin-bottom: 4px;
+}
+
+.estimate-card .estimate-heading h3 {
+    font-size: 17px;
+}
+
+.estimate-card .estimate-heading > span {
+    font-size: 13px;
+}
+
+.estimate-card .estimate-row {
+    margin: 8px 0;
+    gap: 8px;
+    font-size: 10px;
+}
+
+.estimate-card .estimate-divider {
+    margin: 10px 0;
+}
+
+.estimate-card .estimate-row.total {
+    font-size: 12px;
+}
+
+.estimate-card .estimate-row.total strong {
+    font-size: 18px;
+}
+
+.estimate-card .estimate-note {
+    font-size: 9px;
+    line-height: 1.4;
+    margin-top: 10px;
+}
+
+/* Tombol dan catatan berada tepat di bawah grid. */
+.form-card-grid + .submit-order,
+.submit-order {
+    margin-top: 10px;
+    padding: 11px 14px;
+    font-size: 12px;
+}
+
+.form-footer-note {
+    margin-top: 7px;
+    font-size: 9px;
+    line-height: 1.3;
+}
+
+/* Layar laptop pendek: perkecil jarak dan tinggi elemen lagi. */
+@media (min-width: 951px) and (max-height: 800px) {
+    .custom-section {
+        padding-top: 10px;
+        padding-bottom: 9px;
+    }
+
+    .custom-heading {
+        margin-bottom: 9px;
+    }
+
+    .custom-heading h2 {
+        font-size: 27px;
+    }
+
+    .custom-form-container {
+        padding: 10px;
+    }
+
+    .form-card-grid {
+        gap: 9px;
+    }
+
+    .form-card {
+        padding: 10px 12px;
+    }
+
+    .form-card .form-group-heading {
+        margin-bottom: 8px;
+    }
+
+    .form-card .form-group {
+        margin-bottom: 6px;
+    }
+
+    .form-card .form-group input,
+    .form-card .form-group select,
+    .form-card .form-group textarea {
+        padding: 6px 8px;
+    }
+
+    .form-card:nth-child(2) > .form-group.full-width textarea {
+        min-height: 42px;
+        height: 42px;
+    }
+
+    .form-card:nth-child(3) .form-group textarea {
+        min-height: 40px;
+        height: 40px;
+    }
+
+    .form-card-grid .estimate-card {
+        padding: 10px 12px;
+    }
+
+    .estimate-card .estimate-heading {
+        margin-bottom: 7px;
+    }
+
+    .estimate-card .estimate-row {
+        margin: 6px 0;
+    }
+
+    .estimate-card .estimate-note {
+        margin-top: 6px;
+    }
+
+    .submit-order {
+        margin-top: 7px;
+        padding: 9px 12px;
+    }
+}
+
+/* Tablet dan HP tetap nyaman di-scroll, bukan dipaksa satu layar. */
+@media (max-width: 950px) {
+    .custom-section {
+        min-height: auto;
+        padding: 45px 4%;
+    }
+
+    .custom-form-container {
+        padding: 18px;
+    }
+
+    .form-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .custom-section {
+        padding: 38px 14px;
+    }
+
+    .custom-heading {
+        margin-bottom: 22px;
+    }
+
+    .custom-heading h2 {
+        font-size: 30px;
+    }
+
+    .custom-form-container {
+        padding: 13px;
+    }
+
+    .form-card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .form-card {
+        padding: 17px 15px;
+    }
+
+    .form-card .form-group-heading h3 {
+        font-size: 17px;
+    }
+
+    .form-card .form-group label {
+        font-size: 12px;
+    }
+
+    .form-card .form-group input,
+    .form-card .form-group select,
+    .form-card .form-group textarea {
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    .form-card .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-card:nth-child(2) > .form-group.full-width textarea,
+    .form-card:nth-child(3) .form-group textarea {
+        height: auto;
+        min-height: 75px;
+        resize: vertical;
+    }
+
+    .form-card-grid .estimate-card {
+        padding: 18px 15px;
+    }
+}
+
+
+/* ==========================================
+   JAHITIN - FORM FULLSCREEN, LEBIH LEGA & RAPI
+   Tempelkan di PALING BAWAH css/style.css
+========================================== */
+
+/* Area halaman layanan */
+.custom-section {
+    padding: 22px 3.5% 18px;
+    min-height: calc(100vh - 78px);
+    background: #F0E9DF;
+    color: #29231F;
+}
+
+.custom-heading {
+    max-width: 1000px;
+    margin: 0 auto 20px;
+}
+
+.custom-heading .subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.custom-heading h2 {
+    font-size: clamp(32px, 2.5vw, 42px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.custom-heading > p:last-child {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* Kontainer form dibuat lebar mengikuti layar */
+.custom-section > .custom-form-container,
+.custom-form-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 16px;
+    background: #FAF8F4;
+    border: 1px solid #E5D8C8;
+    box-shadow: 0 8px 28px rgba(41, 35, 31, 0.06);
+}
+
+/* Grid enam kartu */
+.form-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+/* Lima kartu input */
+.form-card {
+    min-width: 0;
+    min-height: 255px;
+    padding: 20px 18px;
+    background: #FFFDFA;
+    border: 1px solid #D8C5AE;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(41, 35, 31, 0.045);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34%;
+    height: 4px;
+    background: #A98760;
+    transition: width .25s ease;
+}
+
+.form-card:hover::before {
+    width: 100%;
+}
+
+.form-card:hover {
+    border-color: #B99A76;
+    box-shadow: 0 7px 18px rgba(41, 35, 31, 0.08);
+}
+
+/* Judul tiap kartu */
+.form-card .form-group-heading {
+    gap: 13px;
+    margin-bottom: 18px;
+    align-items: center;
+}
+
+.form-card .form-group-heading > span {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 7px;
+    background: #29231F;
+    color: #D8B68D;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-card .form-group-heading h3 {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.form-card .form-group-heading p {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #8A7D70;
+}
+
+/* Susunan input */
+.form-card .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.form-card .form-group {
+    min-width: 0;
+    gap: 7px;
+    margin-bottom: 13px;
+}
+
+.form-card .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-card .form-group label {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.form-card .form-group input,
+.form-card .form-group select,
+.form-card .form-group textarea {
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #D8CFC3;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.form-card .form-group textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.form-card .form-group input:focus,
+.form-card .form-group select:focus,
+.form-card .form-group textarea:focus {
+    border-color: #A98760;
+    box-shadow: 0 0 0 3px rgba(169, 135, 96, .12);
+}
+
+/* Detail pakaian: dua kolom field, deskripsi penuh */
+.form-card .form-group.full-width {
+    margin-top: 12px;
+}
+
+/* Ukuran referensi dan preview */
+.form-card #imagePreview {
+    min-height: 70px;
+    margin-top: 8px;
+    padding: 12px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.form-card #imagePreview p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Estimasi menjadi kartu keenam */
+.form-card-grid > .estimate-box {
+    min-width: 0;
+    min-height: 255px;
+    margin: 0;
+    padding: 20px 18px;
+    border: 1px solid #A98760;
+    border-radius: 10px;
+    background: #29231F;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-card-grid .estimate-heading {
+    margin-bottom: 18px;
+}
+
+.form-card-grid .estimate-heading .subtitle {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.form-card-grid .estimate-heading h3 {
+    font-size: 22px;
+}
+
+.form-card-grid .estimate-heading > span {
+    font-size: 17px;
+}
+
+.form-card-grid .estimate-row {
+    margin: 12px 0;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.form-card-grid .estimate-row.total {
+    font-size: 16px;
+}
+
+.form-card-grid .estimate-row.total strong {
+    font-size: 23px;
+}
+
+.form-card-grid .estimate-note {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Tombol dan catatan di bawah grid */
+.submit-order {
+    margin-top: 14px;
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-footer-note {
+    margin-top: 9px;
+    font-size: 12px;
+}
+
+/* Laptop dengan layar lebih pendek: padatkan sedikit agar muat */
+@media (min-width: 1100px) and (max-height: 900px) {
+    .custom-section {
+        padding-top: 14px;
+        padding-bottom: 12px;
+    }
+
+    .custom-heading {
+        margin-bottom: 14px;
+    }
+
+    .form-card,
+    .form-card-grid > .estimate-box {
+        min-height: 235px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .form-card .form-group-heading {
+        margin-bottom: 13px;
+    }
+
+    .form-card .form-group {
+        margin-bottom: 10px;
+    }
+
+    .form-card .form-group textarea {
+        min-height: 66px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+    .custom-section {
+        padding: 35px 3%;
+    }
+
+    .custom-form-container {
+        padding: 14px;
+    }
+
+    .form-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 650px) {
+    .custom-section {
+        padding: 35px 14px;
+    }
+
+    .custom-heading {
+        margin-bottom: 22px;
+    }
+
+    .custom-heading h2 {
+        font-size: 30px;
+    }
+
+    .custom-heading > p:last-child {
+        font-size: 14px;
+    }
+
+    .custom-form-container {
+        padding: 12px;
+    }
+
+    .form-card-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .form-card,
+    .form-card-grid > .estimate-box {
+        min-height: auto;
+        padding: 19px 15px;
+    }
+
+    .form-card .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-card .form-group-heading h3 {
+        font-size: 19px;
+    }
+
+    .form-card .form-group label,
+    .form-card .form-group input,
+    .form-card .form-group select,
+    .form-card .form-group textarea {
+        font-size: 14px;
+    }
+
+    .submit-order {
+        font-size: 14px;
+    }
+}
