@@ -1568,10 +1568,10 @@ footer p {
    PENTING: estimate-card berada DI LUAR form-card-grid */
 .custom-form-container form > .estimate-card {
     display: block;
-    width: 100%;
-    max-width: 100%;
+    width: 70%;
+    max-width: 850px;
     min-width: 0;
-    margin: 12px 0 0;
+    margin: 25px auto 0;
     padding: 20px;
     box-sizing: border-box;
     background: #29231F;
@@ -1810,4 +1810,11 @@ footer p {
 
 .form-card-grid {
     margin-top: 45px;
+}
+
+@media (max-width: 650px) {
+    .custom-form-container form > .estimate-card {
+        width: 100%;
+        max-width: 100%;
+    }
 }

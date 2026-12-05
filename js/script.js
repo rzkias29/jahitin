@@ -63,7 +63,7 @@ const products = [
         category: "KEBAYA",
         name: "Kebaya Modern Green",
         description: "Kebaya bernuansa hijau dengan kesan natural dan elegan. Cocok untuk wisuda, acara adat, pesta, dan berbagai acara istimewa.",
-        price: "Rp325.000",
+        price: "Rp350.000",
         material: "Brokat / Tile",
         color: "Hijau",
         size: "S, M, L, XL, Custom"
@@ -533,6 +533,7 @@ if (customForm) {
         submitButton.textContent = "Mengirim Pesanan...";
 
         try {
+            
             const orderData = {
                 customer_name: getFieldValue("customerName"),
                 customer_phone: getFieldValue("customerPhone"),
