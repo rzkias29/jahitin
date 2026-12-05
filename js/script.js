@@ -36,7 +36,7 @@ const products = [
         category: "BATIK",
         name: "Batik Pria Motif Klasik",
         description: "Kemeja batik dengan perpaduan motif tradisional dan tampilan elegan. Cocok untuk acara formal, kerja, maupun kegiatan keluarga.",
-        price: "Rp175.000",
+        price: "Rp170.000",
         material: "Katun Batik",
         color: "Cokelat dan kombinasi motif",
         size: "S, M, L, XL, Custom"
@@ -45,43 +45,16 @@ const products = [
         category: "KEMEJA",
         name: "Kemeja Formal Putih",
         description: "Kemeja putih dengan desain bersih dan potongan rapi. Pilihan tepat untuk bekerja, acara resmi, maupun kebutuhan seragam.",
-        price: "Rp160.000",
+        price: "Rp170.000",
         material: "Katun / Oxford",
         color: "Putih",
-        size: "S, M, L, XL, Custom"
-    },
-    {
-        category: "BATIK",
-        name: "Batik Pink Edition",
-        description: "Kemeja batik bernuansa pink dengan motif menarik. Memberikan kesan segar dan modern untuk acara formal maupun semi-formal.",
-        price: "Rp175.000",
-        material: "Katun Batik",
-        color: "Pink dan kombinasi motif",
-        size: "S, M, L, XL, Custom"
-    },
-    {
-        category: "BATIK",
-        name: "Batik Maroon Edition",
-        description: "Kemeja batik dengan nuansa maroon yang memberikan kesan dewasa dan berkelas. Cocok untuk acara resmi dan pertemuan penting.",
-        price: "Rp185.000",
-        material: "Katun Batik",
-        color: "Maroon dan kombinasi motif",
-        size: "S, M, L, XL, Custom"
-    },
-    {
-        category: "KEBAYA",
-        name: "Kebaya Modern Blue",
-        description: "Kebaya bernuansa biru dengan tampilan anggun dan elegan. Cocok untuk wisuda, acara keluarga, pesta, maupun perayaan spesial.",
-        price: "Rp425.000",
-        material: "Brokat / Tile",
-        color: "Biru",
         size: "S, M, L, XL, Custom"
     },
     {
         category: "DRESS",
         name: "Elegant Blue Long Dress",
         description: "Dress panjang bernuansa biru dengan tampilan feminin dan anggun. Pilihan menarik untuk pesta, acara formal, dan momen spesial.",
-        price: "Rp275.000",
+        price: "Rp200.000",
         material: "Satin / Ceruty",
         color: "Biru",
         size: "S, M, L, XL, Custom"
@@ -90,7 +63,7 @@ const products = [
         category: "KEBAYA",
         name: "Kebaya Modern Green",
         description: "Kebaya bernuansa hijau dengan kesan natural dan elegan. Cocok untuk wisuda, acara adat, pesta, dan berbagai acara istimewa.",
-        price: "Rp425.000",
+        price: "Rp325.000",
         material: "Brokat / Tile",
         color: "Hijau",
         size: "S, M, L, XL, Custom"
@@ -150,11 +123,10 @@ if (modal && closeModal) {
 
 // 5. DATA HARGA PESANAN
 const basePrices = {
-    batik: 175000,
-    kemeja: 160000,
-    dress: 275000,
-    kebaya: 425000,
-    jas: 850000
+    kebaya: 350000,
+    batik: 170000,
+    kemeja: 170000,
+    dress: 200000
 };
 
 const fabricPrices = {
@@ -165,12 +137,6 @@ const fabricPrices = {
     polyester: 0,
     ceruty: 25000,
     custom: 0
-};
-
-const modelPrices = {
-    standard: 0,
-    detail: 50000,
-    complex: 100000
 };
 
 const baseDays = {
@@ -198,7 +164,6 @@ const customForm = document.getElementById("customForm");
 if (customForm) {
 
     const clothingType = document.getElementById("clothingType");
-    const clothingModel = document.getElementById("clothingModel");
     const fabricType = document.getElementById("fabricType");
     const orderQuantity = document.getElementById("orderQuantity");
 
@@ -308,10 +273,24 @@ if (customForm) {
     }
 
     // 8. MENGHITUNG ESTIMASI OTOMATIS
+    
     function calculateEstimate() {
 
+        if (
+            !clothingType ||
+            !fabricType ||
+            !orderQuantity ||
+            !basePriceElement ||
+            !additionalPriceElement ||
+            !totalQuantityElement ||
+            !totalPriceElement ||
+            !estimatedTimeElement
+        ) {
+        console.error("Ada elemen estimasi pesanan yang tidak ditemukan.");
+        return null;
+        }
+
         const type = clothingType.value;
-        const model = clothingModel.value;
         const fabric = fabricType.value;
 
         const quantity = Math.max(
@@ -325,28 +304,26 @@ if (customForm) {
             totalQuantityElement.textContent = quantity + " pcs";
             totalPriceElement.textContent = "Rp0";
             estimatedTimeElement.textContent = "Belum dihitung";
+
+            updateOrderSummary();
             return null;
         }
 
         const basePrice = basePrices[type];
         const fabricPrice = fabricPrices[fabric] || 0;
-        const modelPrice = modelPrices[model] || 0;
 
-        const additionalPrice = fabricPrice + modelPrice;
+        const additionalPrice = fabricPrice;
         const totalPrice = (basePrice + additionalPrice) * quantity;
 
-        let extraDays = 0;
-
-        if (model === "detail") extraDays = 2;
-        if (model === "complex") extraDays = 4;
-
-        const estimatedDays = baseDays[type] + extraDays;
+        const estimatedDays = baseDays[type] * quantity;
 
         basePriceElement.textContent = formatRupiah(basePrice);
         additionalPriceElement.textContent = formatRupiah(additionalPrice);
         totalQuantityElement.textContent = quantity + " pcs";
         totalPriceElement.textContent = formatRupiah(totalPrice);
         estimatedTimeElement.textContent = estimatedDays + " hari";
+
+        updateOrderSummary();
 
         return {
             basePrice,
@@ -357,9 +334,69 @@ if (customForm) {
         };
     }
 
+    // UPDATE ORDER SUMMARY
+    function updateOrderSummary() {
+
+        function value(id) {
+            return document.getElementById(id)?.value.trim() || "-";
+        }
+
+        function selectedText(id) {
+            const element = document.getElementById(id);
+
+            if (!element || !element.value) return "-";
+
+            return element.options[element.selectedIndex].text;
+        }
+
+        // Ambil jumlah pesanan
+        const quantity = Math.max(
+            1,
+            Math.min(
+                100,
+                parseInt(document.getElementById("orderQuantity")?.value) || 1
+            )
+        );
+
+        document.getElementById("summaryName").textContent =
+            value("customerName");
+
+        document.getElementById("summaryPhone").textContent =
+            value("customerPhone");
+
+        document.getElementById("summaryAddress").textContent =
+            value("customerAddress");
+
+        document.getElementById("summaryEmail").textContent =
+            value("customerEmail");
+
+        document.getElementById("summaryType").textContent =
+            selectedText("clothingType");
+
+        document.getElementById("summaryFabric").textContent =
+            selectedText("fabricType");
+
+        document.getElementById("summarySize").textContent =
+            selectedText("clothingSize");
+
+        document.getElementById("summaryPayment").textContent =
+            selectedText("paymentMethod");
+
+        // Tampilkan jumlah pesanan
+        document.getElementById("totalQuantity").textContent =
+            quantity + " pcs";
+    }
+
+    customForm.querySelectorAll("input, select, textarea").forEach(element => {
+        element.addEventListener("input", updateOrderSummary);
+        element.addEventListener("change", updateOrderSummary);
+    });
+
+    updateOrderSummary();
+
 
     // 9. UPDATE ESTIMASI SAAT INPUT BERUBAH
-    [clothingType, clothingModel, fabricType].forEach(function (element) {
+    [clothingType, fabricType].forEach(function (element) {
         element.addEventListener("change", calculateEstimate);
     });
 
@@ -421,100 +458,111 @@ if (customForm) {
     }
 
 
+    
     // 12. SIMPAN PESANAN KE SUPABASE
     customForm.addEventListener("submit", async function (event) {
-
         event.preventDefault();
 
         const submitButton = customForm.querySelector(".submit-order");
 
-        if (!submitButton) return;
-
-        // Pastikan koneksi Supabase tersedia
-        if (typeof jahitinDB === "undefined") {
-            alert("Koneksi database belum tersedia. Periksa file supabase.js.");
+        if (!submitButton) {
+            console.error("Tombol submit .submit-order tidak ditemukan.");
+            alert("Tombol kirim pesanan tidak ditemukan.");
             return;
         }
 
-        const estimate = calculateEstimate();
-
-        if (!estimate) {
-            event.preventDefault();
-
-            validationMessage.textContent =
-                "Silakan pilih jenis pakaian terlebih dahulu.";
-
-            validationModal.classList.add("active");
+        // Periksa koneksi Supabase
+        if (
+            typeof jahitinDB === "undefined" ||
+            !jahitinDB
+        ) {
+            alert("Koneksi database belum tersedia. Periksa supabase.js.");
             return;
         }
 
+        // Periksa validasi form
         if (!customForm.checkValidity()) {
-            event.preventDefault();
-
             const invalidField = customForm.querySelector(":invalid");
-
             const label = invalidField
                 ? customForm.querySelector(`label[for="${invalidField.id}"]`)
                 : null;
 
             const fieldName = label
                 ? label.textContent.replace("*", "").trim()
-                : "";
+                : "semua data wajib";
 
-            if (fieldName) {
+            if (validationMessage && validationModal) {
                 validationMessage.textContent =
-                    "Mohon lengkapi bagian " + fieldName + " terlebih dahulu.";
+                    "Mohon lengkapi " + fieldName + " terlebih dahulu.";
+                validationModal.classList.add("active");
             } else {
-                validationMessage.textContent =
-                    "Silakan lengkapi semua data pesanan yang wajib diisi.";
+                alert("Mohon lengkapi " + fieldName + " terlebih dahulu.");
             }
-
-            validationModal.classList.add("active");
             return;
         }
 
-        const type = clothingType.value;
-        const model = clothingModel.value;
-        const fabric = fabricType.value;
+        // Periksa jenis pakaian dan estimasi
+        const estimate = calculateEstimate();
 
-        const orderData = {
+        if (!estimate) {
+            if (validationMessage && validationModal) {
+                validationMessage.textContent =
+                    "Silakan pilih jenis pakaian terlebih dahulu.";
+                validationModal.classList.add("active");
+            } else {
+                alert("Silakan pilih jenis pakaian terlebih dahulu.");
+            }
+            return;
+        }
 
-            customer_name: document.getElementById("customerName").value.trim(),
+        // Ambil elemen HTML dengan aman
+        function getFieldValue(id) {
+            const element = customForm.querySelector(`#${id}`);
 
-            customer_phone: document.getElementById("customerPhone").value.trim(),
+            if (!element) {
+                throw new Error(
+                    `Elemen dengan ID "${id}" tidak ditemukan di dalam form.`
+                );
+            }
 
-            clothing_type: type,
-            clothing_model: model,
-            fabric_type: fabric,
+            return element.value.trim();
+        }
 
-            fabric_color: document.getElementById("fabricColor").value.trim(),
-
-            design_description: document.getElementById("designDescription").value.trim(),
-
-            clothing_size: document.getElementById("clothingSize").value,
-
-            measurement_notes: document.getElementById("measurement").value.trim() || null,
-
-            // File gambar belum diunggah ke Supabase Storage
-            reference_image_path: null,
-
-            quantity: estimate.quantity,
-
-            payment_method: document.getElementById("paymentMethod").value,
-
-            base_price: estimate.basePrice,
-            additional_price: estimate.additionalPrice,
-            total_price: estimate.totalPrice,
-            estimated_days: estimate.estimatedDays,
-
-            status: "Menunggu Konfirmasi"
-        };
-
+        // Cegah klik berulang
         submitButton.disabled = true;
         submitButton.textContent = "Mengirim Pesanan...";
 
         try {
+            const orderData = {
+                customer_name: getFieldValue("customerName"),
+                customer_phone: getFieldValue("customerPhone"),
+                customer_address: getFieldValue("customerAddress"),
+                customer_email: getFieldValue("customerEmail"),
 
+                clothing_type: clothingType.value,
+                clothing_model: "standard",
+                fabric_type: fabricType.value,
+
+                fabric_color: null,
+                design_description: getFieldValue("designDescription"),
+                clothing_size: getFieldValue("clothingSize"),
+                measurement_notes: getFieldValue("measurement") || null,
+
+                reference_image_path: null,
+                quantity: estimate.quantity,
+                payment_method: getFieldValue("paymentMethod"),
+
+                base_price: estimate.basePrice,
+                additional_price: estimate.additionalPrice,
+                total_price: estimate.totalPrice,
+                estimated_days: estimate.estimatedDays,
+
+                status: "Menunggu Konfirmasi"
+            };
+
+            console.log("Data pesanan yang akan dikirim:", orderData);
+
+            // Simpan ke Supabase
             const { error } = await jahitinDB
                 .from("orders")
                 .insert([orderData]);
@@ -523,17 +571,24 @@ if (customForm) {
                 throw error;
             }
 
-           // TAMPILKAN NOTIFIKASI SUKSES
+            // Tampilkan notifikasi berhasil
             const successModal = document.getElementById("successModal");
+            const successTotal = document.getElementById("successTotal");
+            const successDays = document.getElementById("successDays");
 
-            document.getElementById("successTotal").textContent =
-                formatRupiah(estimate.totalPrice);
+            if (successModal && successTotal && successDays) {
+                successTotal.textContent =
+                    formatRupiah(estimate.totalPrice);
 
-            document.getElementById("successDays").textContent =
-                estimate.estimatedDays + " hari";
+                successDays.textContent =
+                    estimate.estimatedDays + " hari";
 
-            successModal.classList.add("active");
+                successModal.classList.add("active");
+            } else {
+                alert("Pesanan berhasil disimpan!");
+            }
 
+            // Reset form setelah berhasil disimpan
             customForm.reset();
 
             if (previewURL) {
@@ -542,26 +597,30 @@ if (customForm) {
             }
 
             if (imagePreview) {
-                imagePreview.textContent = "Preview gambar akan muncul di sini.";
+                imagePreview.textContent =
+                    "Preview gambar akan muncul di sini.";
             }
 
+            updateOrderSummary();
             calculateEstimate();
 
-        } catch (error) {
+            console.log("Pesanan berhasil disimpan ke Supabase!");
 
+        } catch (error) {
             console.error("Gagal menyimpan pesanan:", error);
 
             alert(
                 "PESANAN GAGAL DISIMPAN!\n\n" +
-                "Pesan kesalahan: " + error.message
+                "Penyebab: " + error.message
             );
 
         } finally {
-
             submitButton.disabled = false;
-            submitButton.textContent = "Kirim Permintaan Pesanan →";
+            submitButton.textContent =
+                "Kirim Permintaan Pesanan →";
         }
     });
+
 }
 
 

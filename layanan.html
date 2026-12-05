@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Layanan Pemesanan | JAHITIN</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -22,27 +21,20 @@
                 <li><a href="tentang.html">Tentang Kami</a></li>
             </ul>
 
-            <a href="layanan.html" class="nav-button">
-                Pesan Sekarang
-            </a>
-
-            <button class="menu-toggle" id="menuToggle"
-                aria-label="Buka menu">☰</button>
+            <a href="layanan.html" class="nav-button">Pesan Sekarang</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
         </nav>
     </header>
 
-    <!-- CUSTOM ORDER SECTION -->
+    <!-- CUSTOM ORDER -->
     <section class="custom-section" id="layanan">
 
         <div class="custom-heading">
             <p class="subtitle">YOUR DESIGN, OUR CRAFT</p>
-
             <h2>Wujudkan Pakaian <span>Impianmu.</span></h2>
-
             <p>
                 Ceritakan desain pakaian yang kamu inginkan.
-                Kami akan membantu mewujudkannya dengan
-                jahitan berkualitas.
+                Kami akan membantu mewujudkannya dengan jahitan berkualitas.
             </p>
         </div>
 
@@ -52,240 +44,243 @@
 
                 <div class="form-card-grid">
 
+                    <!-- 01 IDENTITAS KONSUMEN -->
                     <div class="form-card">
-                        <!-- DATA PELANGGAN -->
-                <div class="form-group-heading">
-                    <span>01</span>
-                    <div>
-                        <h3>Informasi Pelanggan</h3>
-                        <p>Masukkan informasi untuk pemesanan.</p>
-                    </div>
-                </div>
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="customerName">Nama Lengkap *</label>
-                        <input type="text" id="customerName"
-                            placeholder="Nama lengkap kamu" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="customerPhone">Nomor WhatsApp *</label>
-                        <input type="tel" id="customerPhone"
-                            placeholder="08xxxxxxxxxx" required>
-                    </div>
-
-                </div>
-                    </div>
-
-                    <div class="form-card">
-                        <!-- DESAIN PAKAIAN -->
-                <div class="form-group-heading">
-                    <span>02</span>
-                    <div>
-                        <h3>Detail Pakaian</h3>
-                        <p>Tentukan pakaian yang ingin dibuat.</p>
-                    </div>
-                </div>
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="clothingType">Jenis Pakaian *</label>
-                        <select id="clothingType" required>
-                            <option value="">Pilih jenis pakaian</option>
-                            <option value="batik">Batik</option>
-                            <option value="kemeja">Kemeja</option>
-                            <option value="dress">Dress</option>
-                            <option value="kebaya">Kebaya</option>
-                            <option value="jas">Jas</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="clothingModel">Tingkat Kerumitan *</label>
-                        <select id="clothingModel" required>
-                            <option value="standard">Model standar</option>
-                            <option value="detail">Model dengan detail tambahan</option>
-                            <option value="complex">Model kompleks / khusus</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="fabricType">Jenis Bahan *</label>
-                        <select id="fabricType" required>
-                            <option value="">Pilih bahan</option>
-                            <option value="katun">Katun</option>
-                            <option value="satin">Satin</option>
-                            <option value="brokat">Brokat</option>
-                            <option value="wool">Wool</option>
-                            <option value="polyester">Polyester</option>
-                            <option value="ceruty">Ceruty</option>
-                            <option value="custom">Bahan pilihan sendiri</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="fabricColor">Warna Pakaian *</label>
-                        <input type="text" id="fabricColor"
-                            placeholder="Contoh: Hitam, Navy, Cream" required>
-                    </div>
-
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="designDescription">
-                        Deskripsi Model Pakaian *
-                    </label>
-
-                    <textarea id="designDescription" rows="5"
-                        placeholder="Jelaskan model pakaian yang kamu inginkan. Contoh: Kemeja lengan panjang, kerah formal, terdapat dua kantong di bagian depan..."
-                        required></textarea>
-                </div>
-                    </div>
-
-                    <div class="form-card">
-                        <!-- UKURAN -->
-                <div class="form-group-heading">
-                    <span>03</span>
-                    <div>
-                        <h3>Ukuran Pakaian</h3>
-                        <p>Pilih ukuran atau masukkan ukuran tubuh sendiri.</p>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="clothingSize">Ukuran *</label>
-
-                    <select id="clothingSize" required>
-                        <option value="">Pilih ukuran</option>
-                        <option value="S">S (Small)</option>
-                        <option value="M">M (Medium)</option>
-                        <option value="L">L (Large)</option>
-                        <option value="XL">XL (Extra Large)</option>
-                        <option value="XXL">XXL</option>
-                        <option value="custom">Ukuran custom</option>
-                    </select>
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="measurement">
-                        Catatan Ukuran (Opsional)
-                    </label>
-
-                    <textarea id="measurement" rows="3"
-                        placeholder="Contoh: Lingkar dada 90 cm, panjang baju 65 cm, panjang lengan 55 cm..."></textarea>
-                </div>
-                    </div>
-
-                    <div class="form-card">
-                        <!-- REFERENSI -->
-                <div class="form-group-heading">
-                    <span>04</span>
-                    <div>
-                        <h3>Gambar Referensi</h3>
-                        <p>Upload contoh desain pakaian yang diinginkan.</p>
-                    </div>
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="designImage">Upload Gambar (Opsional)</label>
-
-                    <input type="file" id="designImage"
-                        accept="image/*">
-
-                    <div id="imagePreview" class="image-preview">
-                        <p>Preview gambar akan muncul di sini.</p>
-                    </div>
-                </div>
-                    </div>
-
-                    <div class="form-card">
-                        <!-- JUMLAH DAN PEMBAYARAN -->
-                <div class="form-group-heading">
-                    <span>05</span>
-                    <div>
-                        <h3>Pesanan dan Pembayaran</h3>
-                        <p>Tentukan jumlah dan metode pembayaran.</p>
-                    </div>
-                </div>
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="orderQuantity">Jumlah Pakaian *</label>
-
-                        <input type="number" id="orderQuantity"
-                            min="1" max="100" value="1" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="paymentMethod">
-                            Metode Pembayaran *
-                        </label>
-
-                        <select id="paymentMethod" required>
-                            <option value="">Pilih pembayaran</option>
-                            <option value="Transfer Bank">Transfer Bank</option>
-                            <option value="Tunai">Tunai / Bayar di Tempat</option>
-                        </select>
-                    </div>
-
-                </div>
-                    </div>
-
-                    <div class="form-card estimate-card">
-                        <!-- ESTIMASI -->
-                <div class="estimate-box">
-
-                    <div class="estimate-heading">
-                        <div>
-                            <p class="subtitle">ESTIMATED COST</p>
-                            <h3>Ringkasan Estimasi</h3>
+                        <div class="form-group-heading">
+                            <span>01</span>
+                            <div>
+                                <h3>Identitas Konsumen</h3>
+                                <p>Lengkapi informasi diri kamu.</p>
+                            </div>
                         </div>
 
-                        <span>JAHITIN.</span>
+                        <div class="form-group">
+                            <label for="customerName">Nama Lengkap *</label>
+                            <input type="text" id="customerName"
+                                placeholder="Nama lengkap kamu" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">Nomor WhatsApp *</label>
+                            <input type="tel" id="customerPhone"
+                                placeholder="08xxxxxxxxxx" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerAddress">Alamat *</label>
+                            <textarea id="customerAddress" rows="2"
+                                placeholder="Alamat lengkap kamu" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerEmail">Email *</label>
+                            <input type="email" id="customerEmail"
+                                placeholder="contoh@email.com" required>
+                        </div>
                     </div>
 
-                    <div class="estimate-row">
-                        <span>Harga dasar per pakaian</span>
-                        <strong id="basePrice">Rp0</strong>
+
+                    <!-- 02 REQUEST MODEL JAHITAN -->
+                    <div class="form-card">
+                        <div class="form-group-heading">
+                            <span>02</span>
+                            <div>
+                                <h3>Request Model Jahitan</h3>
+                                <p>Tentukan pakaian yang ingin dibuat.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clothingType">Jenis Pakaian *</label>
+                            <select id="clothingType" required>
+                                <option value="">Pilih jenis pakaian</option>
+                                <option value="kebaya">Kebaya</option>
+                                <option value="batik">Batik</option>
+                                <option value="kemeja">Kemeja</option>
+                                <option value="dress">Dress</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fabricType">Jenis Bahan *</label>
+                            <select id="fabricType" required>
+                                <option value="">Pilih bahan</option>
+                                <option value="katun">Katun</option>
+                                <option value="satin">Satin</option>
+                                <option value="brokat">Brokat</option>
+                                <option value="wool">Wool</option>
+                                <option value="polyester">Polyester</option>
+                                <option value="ceruty">Ceruty</option>
+                                <option value="custom">Bahan pilihan sendiri</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clothingSize">Ukuran *</label>
+                            <select id="clothingSize" required>
+                                <option value="">Pilih ukuran</option>
+                                <option value="S">S (Small)</option>
+                                <option value="M">M (Medium)</option>
+                                <option value="L">L (Large)</option>
+                                <option value="XL">XL (Extra Large)</option>
+                                <option value="XXL">XXL</option>
+                                <option value="custom">Ukuran custom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="designDescription">
+                                Deskripsi Tambahan (Opsional)
+                            </label>
+                            <textarea id="designDescription" rows="4"
+                                placeholder="Contoh: Kemeja lengan panjang dengan dua kantong depan..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="measurement">
+                                Catatan Ukuran (Opsional)
+                            </label>
+                            <textarea id="measurement" rows="2"
+                                placeholder="Contoh: Lingkar dada 90 cm..."></textarea>
+                        </div>
                     </div>
 
-                    <div class="estimate-row">
-                        <span>Tambahan model dan bahan</span>
-                        <strong id="additionalPrice">Rp0</strong>
+
+                    <!-- 03 FORM LAIN -->
+                    <div class="form-card">
+                        <div class="form-group-heading">
+                            <span>03</span>
+                            <div>
+                                <h3>Informasi Pesanan</h3>
+                                <p>Lengkapi kebutuhan tambahan pesanan.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="designImage">
+                                Gambar Referensi (Opsional)
+                            </label>
+                            <input type="file" id="designImage" accept="image/*">
+
+                            <div id="imagePreview" class="image-preview">
+                                <p>Preview gambar akan muncul di sini.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderQuantity">Jumlah Pakaian *</label>
+                            <input type="number" id="orderQuantity"
+                                min="1" max="100" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMethod">Metode Pembayaran *</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Pilih pembayaran</option>
+                                <option value="Transfer Bank">Transfer Bank</option>
+                                <option value="Tunai">Tunai / Bayar di Tempat</option>
+                            </select>
+                        </div>
                     </div>
-
-                    <div class="estimate-row">
-                        <span>Jumlah pakaian</span>
-                        <strong id="totalQuantity">1 pcs</strong>
-                    </div>
-
-                    <div class="estimate-divider"></div>
-
-                    <div class="estimate-row total">
-                        <span>Total Estimasi</span>
-                        <strong id="totalPrice">Rp0</strong>
-                    </div>
-
-                    <div class="estimate-row">
-                        <span>Estimasi pengerjaan</span>
-                        <strong id="estimatedTime">Belum dihitung</strong>
-                    </div>
-
-                    <p class="estimate-note">
-                        * Harga dan waktu di atas hanya estimasi.
-                        Admin akan melakukan konfirmasi setelah
-                        memeriksa desain, bahan, dan ukuran.
-                    </p>
 
                 </div>
+
+
+                <!-- 04 RINGKASAN OTOMATIS -->
+                <div class="form-card estimate-card">
+                    <div class="form-group-heading">
+                        <span>04</span>
+                        <div>
+                            <h3>Ringkasan Pesanan & Estimasi</h3>
+                            <p>Informasi pesanan dan biaya diperbarui otomatis.</p>
+                        </div>
                     </div>
 
+                    <div class="estimate-box">
+
+                        <div class="estimate-heading">
+                            <div>
+                                <p class="subtitle">YOUR ORDER SUMMARY</p>
+                                <h3>Detail Pemesanan</h3>
+                            </div>
+                            <span>JAHITIN.</span>
+                        </div>
+
+                        <h4>Identitas Konsumen</h4>
+
+                        <div class="estimate-row">
+                            <span>Nama</span>
+                            <strong id="summaryName">-</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>WhatsApp</span>
+                            <strong id="summaryPhone">-</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Alamat</span>
+                            <strong id="summaryAddress">-</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Email</span>
+                            <strong id="summaryEmail">-</strong>
+                        </div>
+
+                        <div class="estimate-divider"></div>
+
+                        <h4>Detail Jahitan</h4>
+
+                        <div class="estimate-row">
+                            <span>Jenis Pakaian</span>
+                            <strong id="summaryType">-</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Jenis Bahan</span>
+                            <strong id="summaryFabric">-</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Ukuran</span>
+                            <strong id="summarySize">-</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Jumlah Pakaian</span>
+                            <strong id="totalQuantity">1 pcs</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Metode Pembayaran</span>
+                            <strong id="summaryPayment">-</strong>
+                        </div>
+
+                        <div class="estimate-divider"></div>
+
+                        <h4>Estimasi Biaya</h4>
+
+                        <div class="estimate-row">
+                            <span>Harga Dasar / Pakaian</span>
+                            <strong id="basePrice">Rp0</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Tambahan Bahan</span>
+                            <strong id="additionalPrice">Rp0</strong>
+                        </div>
+                        <div class="estimate-row total">
+                            <span>Total Estimasi</span>
+                            <strong id="totalPrice">Rp0</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Estimasi Pengerjaan</span>
+                            <strong id="estimatedTime">Belum dihitung</strong>
+                        </div>
+
+                        <p class="estimate-note">
+                            * Harga dan waktu pengerjaan merupakan estimasi.
+                            Biaya akhir akan dikonfirmasi admin setelah
+                            memeriksa detail pesanan.
+                        </p>
+                    </div>
                 </div>
 
+
+                <!-- TOMBOL KIRIM -->
                 <button type="submit" class="submit-order">
                     Kirim Permintaan Pesanan →
                 </button>
@@ -296,9 +291,9 @@
                 </p>
 
             </form>
-
         </div>
     </section>
+
 
     <!-- FOOTER -->
     <footer>
@@ -308,12 +303,15 @@
     </footer>
 
 
-    <!-- POPUP BERHASIL -->
+    <!-- POPUP SUKSES -->
     <div class="success-overlay" id="successModal">
         <div class="success-card">
             <div class="success-icon">✓</div>
             <h2>Pesanan Berhasil!</h2>
-            <p>Terima kasih telah mempercayakan kebutuhan jahit Anda kepada JAHITIN.</p>
+            <p>
+                Terima kasih telah mempercayakan kebutuhan
+                jahit Anda kepada JAHITIN.
+            </p>
 
             <div class="success-divider"></div>
 
@@ -328,24 +326,29 @@
             </div>
 
             <p class="success-note">
-                Pesanan Anda telah tersimpan. Admin akan segera menghubungi Anda untuk konfirmasi.
+                Pesanan Anda telah tersimpan. Admin akan segera
+                menghubungi Anda untuk konfirmasi.
             </p>
 
             <button type="button" id="closeSuccess">Mengerti</button>
         </div>
     </div>
 
+
     <!-- POPUP VALIDASI -->
     <div class="validation-overlay" id="validationModal">
         <div class="validation-card">
             <div class="validation-icon">!</div>
             <h2>Data Belum Lengkap</h2>
-            <p id="validationMessage">Silakan lengkapi data pesanan terlebih dahulu.</p>
+            <p id="validationMessage">
+                Silakan lengkapi data pesanan terlebih dahulu.
+            </p>
             <button type="button" id="closeValidation">Mengerti</button>
         </div>
     </div>
 
-    <!-- SUPABASE DAN JAVASCRIPT -->
+
+    <!-- JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/script.js"></script>
