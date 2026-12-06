@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tambah Produk | JAHITIN</title>
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #FAF8F4;
+            color: #29231F;
+            font-family: Arial, sans-serif;
+        }
+
+        .product-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .product-header {
+            margin-bottom: 28px;
+        }
+
+        .product-header a {
+            color: #A98760;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .product-header h1 {
+            margin: 18px 0 8px;
+            font-size: 28px;
+        }
+
+        .product-header p {
+            color: #81756B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .product-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #E9DED1;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(60, 43, 27, .05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #51443A;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #D8C9B9;
+            border-radius: 8px;
+            background: #FFFEFC;
+            font-size: 14px;
+            font-family: inherit;
+            color: #29231F;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #C5A47E;
+            border-color: #A98760;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .upload-area {
+            border: 2px dashed #C5A47E;
+            border-radius: 12px;
+            padding: 30px 15px;
+            text-align: center;
+            background: #FCFAF6;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            background: #F5EFE6;
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-area .upload-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area strong {
+            display: block;
+            font-size: 14px;
+            color: #51443A;
+        }
+
+        .upload-area small {
+            display: block;
+            margin-top: 8px;
+            color: #8A7C70;
+        }
+
+        #imagePreview {
+            display: none;
+            width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: #F5EFE6;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-cancel {
+            background: #EEE7DE;
+            color: #51443A;
+        }
+
+        .btn-save {
+            background: #A98760;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #8C6B49;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #formMessage {
+            display: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .product-page {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .product-card {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="product-page">
+
+    <div class="product-header">
+        <a href="dashboard.html">← Kembali ke Dashboard</a>
+
+        <h1>Tambah Produk</h1>
+
+        <p>
+            Masukkan informasi dan foto produk untuk ditambahkan
+            ke katalog JAHITIN.
+        </p>
+    </div>
+
+    <div class="product-card">
+
+        <div id="formMessage" role="alert" aria-live="polite"></div>
+
+        <form id="productForm">
+
+            <div class="form-group">
+                <label>Foto Produk *</label>
+
+                <label class="upload-area" for="productImage">
+                    <div class="upload-icon">📷</div>
+                    <strong>Klik untuk memilih gambar</strong>
+                    <small>PNG, JPG, atau WEBP. Maksimal 5 MB.</small>
+
+                    <input
+                        type="file"
+                        id="productImage"
+                        accept="image/png,image/jpeg,image/webp"
+                        required
+                    >
+                </label>
+
+                <img id="imagePreview" alt="Preview produk">
+            </div>
+
+            <div class="form-group">
+                <label for="productName">Nama Produk *</label>
+
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Contoh: Kemeja Batik Pria"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">Kategori Produk *</label>
+
+                <select id="productCategory" required>
+                    <option value="">Pilih kategori</option>
+                    <option value="Batik">Batik</option>
+                    <option value="Kemeja">Kemeja</option>
+                    <option value="Dress">Dress</option>
+                    <option value="Kebaya">Kebaya</option>
+                    <option value="Jas">Jas</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productDescription">Deskripsi Produk</label>
+
+                <textarea
+                    id="productDescription"
+                    placeholder="Jelaskan bahan, model, ukuran, atau keunggulan produk..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">Harga Produk (Rp) *</label>
+
+                <input
+                    type="number"
+                    id="productPrice"
+                    min="0"
+                    step="1"
+                    placeholder="Contoh: 150000"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="productActive">Status Produk</label>
+
+                <select id="productActive">
+                    <option value="true">Aktif</option>
+                    <option value="false">Tidak Aktif</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+
+                <a href="dashboard.html" class="btn btn-cancel">
+                    Batal
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-save"
+                    id="saveProductButton"
+                >
+                    Simpan Produk
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- SUPABASE DAN JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/tambah-produk.js"></script>
+
+</body>
+</html>

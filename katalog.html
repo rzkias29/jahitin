@@ -7,13 +7,141 @@
 
     <title>Katalog | JAHITIN</title>
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Pesan katalog */
+        .catalog-message {
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px;
+            color: #66594e;
+            grid-column: 1 / -1;
+        }
+
+        /* Tombol detail */
+        .detail-btn {
+            border: none;
+            background: none;
+            font: inherit;
+            font-weight: 600;
+            color: #A98760;
+            cursor: pointer;
+        }
+
+        .detail-btn:hover {
+            color: #29231F;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            background: #FAF8F4;
+            width: 100%;
+            max-width: 850px;
+            border-radius: 14px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            z-index: 2;
+            border: none;
+            background: #fff;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 35px 25px;
+        }
+
+        .modal-info h2 {
+            margin: 10px 0;
+        }
+
+        .modal-info h3 {
+            margin: 20px 0;
+            color: #A98760;
+        }
+
+        .detail-spec {
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .detail-note {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .btn-order {
+            border: none;
+            background: #29231F;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .btn-order:hover {
+            background: #A98760;
+        }
+
+        @media (max-width: 650px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-image img {
+                min-height: 220px;
+                max-height: 280px;
+            }
+
+            .modal-info {
+                padding: 25px 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- NAVBAR -->
     <header>
         <nav class="navbar">
-            <a href="index.html" class="logo">JAHIT<span>IN.</span></a>
+            <a href="index.html" class="logo">
+                JAHIT<span>IN.</span>
+            </a>
 
             <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html">Beranda</a></li>
@@ -36,85 +164,23 @@
 
         <div class="section-heading">
             <p class="subtitle">OUR COLLECTION</p>
-            <h2>Katalog <span>Jahitan</span></h2>
+
+            <h2>
+                Katalog <span>Jahitan</span>
+            </h2>
+
             <p>
                 Temukan inspirasi pakaian yang sesuai
                 dengan gaya dan kebutuhanmu.
             </p>
         </div>
 
-        
-    <div class="product-container">
-
-        <!-- PRODUK 1: BATIK KLASIK -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="images/WhatsApp Image 2026-11-29 at 07.04.19.jpeg"
-                    alt="Batik Pria Motif Klasik">
-                <span class="product-category">BATIK</span>
-            </div>
-            <div class="product-info">
-                <h3>Batik Pria Motif Klasik</h3>
-                <p>Kemeja batik dengan perpaduan motif tradisional dan tampilan elegan. Cocok untuk acara formal, kerja, maupun kegiatan keluarga.</p>
-                <div class="product-bottom">
-                    <strong>Rp170.000</strong>
-                    <a href="#" class="detail-btn">Detail →</a>
-                </div>
-            </div>
+        <!-- PRODUK OTOMATIS DARI SUPABASE -->
+        <div class="product-container" id="productContainer">
+            <p class="catalog-message">
+                Memuat katalog produk...
+            </p>
         </div>
-
-        <!-- PRODUK 2: KEMEJA FORMAL -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="images/WhatsApp Image 2026-11-29 at 07.04.20.jpeg"
-                    alt="Kemeja Formal Putih">
-                <span class="product-category">KEMEJA</span>
-            </div>
-            <div class="product-info">
-                <h3>Kemeja Formal Putih</h3>
-                <p>Kemeja putih dengan desain bersih dan potongan rapi. Pilihan tepat untuk bekerja, acara resmi, maupun kebutuhan seragam.</p>
-                <div class="product-bottom">
-                    <strong>Rp170.000</strong>
-                    <a href="#" class="detail-btn">Detail →</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- PRODUK 3: DRESS BIRU -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="images/WhatsApp Image 2026-11-29 at 07.04.24.jpeg"
-                    alt="Elegant Blue Long Dress">
-                <span class="product-category">DRESS</span>
-            </div>
-            <div class="product-info">
-                <h3>Elegant Blue Long Dress</h3>
-                <p>Dress panjang bernuansa biru dengan tampilan feminin dan anggun. Pilihan menarik untuk pesta, acara formal, dan momen spesial.</p>
-                <div class="product-bottom">
-                    <strong>Rp200.000</strong>
-                    <a href="#" class="detail-btn">Detail →</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- PRODUK 4: KEBAYA HIJAU -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="images/WhatsApp Image 2026-11-29 at 07.04.25.jpeg"
-                    alt="Kebaya Modern Green">
-                <span class="product-category">KEBAYA</span>
-            </div>
-            <div class="product-info">
-                <h3>Kebaya Modern Green</h3>
-                <p>Kebaya bernuansa hijau dengan kesan natural dan elegan. Cocok untuk wisuda, acara adat, pesta, dan berbagai acara istimewa.</p>
-                <div class="product-bottom">
-                    <strong>Rp350.000</strong>
-                    <a href="#" class="detail-btn">Detail →</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
 
     </section>
 
@@ -123,7 +189,8 @@
 
         <div class="modal-content">
 
-            <button class="close-modal" id="closeModal">
+            <button class="close-modal" id="closeModal"
+                aria-label="Tutup detail">
                 &times;
             </button>
 
@@ -137,18 +204,33 @@
                     CATEGORY
                 </p>
 
-                <h2 id="detailName">Nama Produk</h2>
+                <h2 id="detailName">
+                    Nama Produk
+                </h2>
 
                 <p id="detailDescription">
                     Deskripsi produk.
                 </p>
 
-                <h3 id="detailPrice">Rp0</h3>
+                <h3 id="detailPrice">
+                    Rp0
+                </h3>
 
                 <div class="detail-spec">
-                    <p><strong>Bahan:</strong> <span id="detailMaterial"></span></p>
-                    <p><strong>Warna:</strong> <span id="detailColor"></span></p>
-                    <p><strong>Ukuran:</strong> <span id="detailSize"></span></p>
+                    <p>
+                        <strong>Bahan:</strong>
+                        <span id="detailMaterial">-</span>
+                    </p>
+
+                    <p>
+                        <strong>Warna:</strong>
+                        <span id="detailColor">-</span>
+                    </p>
+
+                    <p>
+                        <strong>Ukuran:</strong>
+                        <span id="detailSize">-</span>
+                    </p>
                 </div>
 
                 <p class="detail-note">
@@ -167,12 +249,20 @@
     <!-- FOOTER -->
     <footer>
         <h2>JAHIT<span>IN.</span></h2>
+
         <p>Wujudkan gaya, ciptakan cerita.</p>
-        <p>© <span id="year"></span> JAHITIN. All Rights Reserved.</p>
+
+        <p>
+            © <span id="year"></span> JAHITIN.
+            All Rights Reserved.
+        </p>
     </footer>
 
     <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/katalog.js"></script>
 
 </body>
 </html>

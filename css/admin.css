@@ -1,0 +1,501 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FAF8F4;
+    color: #29231F;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #eee4d9;
+    box-shadow: 0 8px 30px rgba(41, 35, 31, 0.08);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #A98760;
+    letter-spacing: 3px;
+    font-size: 32px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #74675D;
+    margin-top: 8px;
+}
+
+.login-card h2 {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.description {
+    text-align: center;
+    color: #74675D;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0 25px;
+}
+
+.login-card label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd0c2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-card input:focus {
+    border-color: #A98760;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #29231F;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-card button:hover {
+    background: #A98760;
+}
+
+.login-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#loginMessage {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #A98760;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+
+
+/* DASHBOARD ADMIN */
+
+.admin-layout {
+    min-height: 100vh;
+}
+
+.admin-header {
+    background: #29231F;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.page-heading > div {
+    text-align: left;
+}
+
+.detail-button {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    background: #A98760;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-header h1 {
+    color: #C5A47E;
+    letter-spacing: 3px;
+}
+
+.admin-header p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.admin-account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.admin-account button,
+.orders-heading button {
+    background: #A98760;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.admin-main {
+    padding: 40px 5%;
+}
+
+.page-heading h2 {
+    font-size: 27px;
+}
+
+.page-heading p,
+.orders-heading p {
+    color: #74675D;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee4d9;
+}
+
+.summary-card span {
+    color: #74675D;
+    font-size: 13px;
+}
+
+.summary-card strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+.orders-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee4d9;
+}
+
+.orders-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#searchOrder {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd0c2;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+#searchOrder:focus {
+    border-color: #A98760;
+}
+
+.order-message {
+    font-size: 13px;
+    color: #74675D;
+    margin-bottom: 12px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid #eee4d9;
+    font-size: 13px;
+    vertical-align: top;
+}
+
+th {
+    background: #FAF8F4;
+    color: #74675D;
+}
+
+.order-detail {
+    background: #FAF8F4;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    line-height: 1.8;
+}
+
+.detail-button,
+.whatsapp-button {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    border: none;
+    cursor: pointer;
+}
+
+.detail-button {
+    background: #eee4d9;
+    color: #29231F;
+}
+
+.whatsapp-button {
+    background: #287A4B;
+    color: white;
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-main {
+        padding: 25px 4%;
+    }
+
+    .orders-section {
+        padding: 15px;
+    }
+}
+
+.action-select {
+    padding: 8px;
+    border: 1px solid #ddd0c2;
+    border-radius: 6px;
+    background: white;
+    margin-bottom: 8px;
+    width: 160px;
+}
+
+.update-status-button,
+.delete-order-button {
+    display: block;
+    width: 160px;
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.update-status-button {
+    background: #A98760;
+    color: white;
+}
+
+.delete-order-button {
+    background: #A83232;
+    color: white;
+}
+
+.action-select:disabled,
+.update-status-button:disabled,
+.delete-order-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* CUSTOM MODAL JAHITIN */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 20, 16, 0.62);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: modalFade 0.2s ease;
+}
+
+.modal-card {
+    background: #FAF8F4;
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 28px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #D8C2A8;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: modalScale 0.25s ease;
+}
+
+.modal-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #EDE1D2;
+    color: #8A6947;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.modal-card h2 {
+    color: #29231F;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.modal-card p {
+    color: #74675D;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+#modalCancel {
+    background: #E9E2D9;
+    color: #51443A;
+}
+
+#modalConfirm {
+    background: #A98760;
+    color: white;
+}
+
+#modalConfirm:hover {
+    background: #8C6B49;
+}
+
+#modalCancel:hover {
+    background: #DCD0C2;
+}
+
+@keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalScale {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-card {
+        padding: 30px 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+}

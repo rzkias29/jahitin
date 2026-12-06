@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | JAHITIN</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+
+        <header class="admin-header">
+            <div>
+                <h1>JAHITIN</h1>
+                <p>ADMINISTRATION PANEL</p>
+            </div>
+
+            <div class="admin-account">
+                <span id="adminIdentity">Memuat akun...</span>
+                <button id="logoutButton" type="button">Logout</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="page-heading">
+                <div>
+                    <h2>Manajemen Pesanan</h2>
+                    <p>Kelola pesanan pelanggan JAHITIN.</p>
+                </div>
+                <a href="tambah-produk.html" class="detail-button">
+    + Tambah Produk
+</a>
+            </div>
+
+            <section class="order-summary">
+                <div class="summary-card">
+                    <span>Total Pesanan</span>
+                    <strong id="totalOrders">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Menunggu Konfirmasi</span>
+                    <strong id="waitingOrders">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Pesanan Selesai</span>
+                    <strong id="completedOrders">0</strong>
+                </div>
+            </section>
+
+            <section class="orders-section">
+                <div class="orders-heading">
+                    <div>
+                        <h3>Daftar Pesanan</h3>
+                        <p>Data pesanan pelanggan yang masuk.</p>
+                    </div>
+
+                    <button type="button" id="refreshOrders">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <input
+                    type="search"
+                    id="searchOrder"
+                    placeholder="Cari nama pelanggan..."
+                >
+
+                <p id="orderMessage" class="order-message">
+                    Memuat data pesanan...
+                </p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pelanggan</th>
+                                <th>Jenis Pakaian</th>
+                                <th>Tanggal</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Detail</th>
+                                <th>Tindakan</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+
+    <!-- CUSTOM MODAL JAHITIN -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-card">
+            <div class="modal-icon" id="modalIcon">!</div>
+
+            <h2 id="modalTitle">Konfirmasi</h2>
+
+            <p id="modalMessage">
+                Apakah kamu yakin ingin melanjutkan?
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" id="modalCancel">
+                    Batal
+                </button>
+
+                <button type="button" id="modalConfirm">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

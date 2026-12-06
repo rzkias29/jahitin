@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin | JAHITIN</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h1>JAHITIN</h1>
+            <p class="subtitle">ADMINISTRATION PANEL</p>
+
+            <h2>Selamat Datang</h2>
+            <p class="description">
+                Silakan login untuk mengakses dashboard JAHITIN.
+            </p>
+
+            <form id="loginForm">
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                    placeholder="Masukkan email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    placeholder="Masukkan password" required>
+
+                <p id="loginMessage"></p>
+
+                <button type="submit" id="loginButton">
+                    Login Dashboard
+                </button>
+            </form>
+
+            <a href="../index.html" class="back-link">
+                ← Kembali ke Website
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>
